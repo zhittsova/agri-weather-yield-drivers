@@ -1,0 +1,15 @@
+project_id: agri-weather-yield-drivers
+source_of_truth: content_artifacts/projects/agri-weather-yield-drivers/evidence-pack.yaml
+notebooks:
+  - notebooks/0-explore-data-sources.ipynb
+  - notebooks/0_5-explore-sandiness-proxies.ipynb
+  - notebooks/5-analysis-real-data.ipynb
+  - notebooks/6-analysis-summary.ipynb
+docs:
+  - docs/METHODS.md
+  - docs/DATA_SOURCES.md
+  - docs/CONTENT_OPS.md
+outputs:
+  - outputs/mart_yield_risk_by_region.csv
+  - outputs/map_layers/risk_zones.geojson
+  - outputs/figures/

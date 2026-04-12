@@ -26,6 +26,39 @@ make test
 make lint
 ```
 
+## Pipeline overview
+
+1. Ingest weather (daily precip, daily mean temp)
+2. Define seasons (default: Oct 1 of Y-1 through Jul 31 of Y)
+3. Compute **weather stress indices**:
+   - rainfall total, rainfall deficit vs rolling baseline
+   - GDD
+   - max dry spell days
+4. Aggregate station → region (DEMO uses region-level directly; real pipeline supports station sets)
+5. Join soil (sand % proxies) and yield
+6. Explainable model with interaction: rainfall_deficit × sand
+7. Risk zoning and outputs
+
+## Key docs
+
+- `docs/ASSUMPTIONS.md`
+- `docs/LIMITATIONS.md`
+- `docs/DATA_SOURCES.md`
+- `docs/METHODS.md`
+- `docs/METRIC_DEFINITIONS.md`
+- `docs/CONTENT_OPS.md`
+- `content_artifacts/`
+
+## Acceptance criteria
+
+- deterministic outputs (seeded DEMO)
+- metric definitions and assumptions explicit
+- rolling baseline logic tested
+- dry-spell computation tested
+- typed evidence handoff available for downstream publishing
+
+----
+
 ## How to run
 
 ### Makefile overview
@@ -92,3 +125,12 @@ The project structure (uv workspaces, `packages/` + `apps/` + `notebooks/` layou
 The idea is that I can clone the template, rename a few things, and have a working project
 with quality gates already in place - so I can focus on the actual analysis instead of
 fighting tooling every time.
+
+## Content handoff
+
+This repo now treats public publishing as a downstream concern. Evidence-grade
+handoff artifacts live under `content_artifacts/`, while `content-ops` owns
+publication briefs, persona application, approvals, and publish tracking.
+
+`docs/LINKEDIN_CONTENT.md` remains available as a legacy working draft, but it is
+not the source of truth for release orchestration anymore.

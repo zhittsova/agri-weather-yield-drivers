@@ -1,0 +1,23 @@
+project_id: agri-weather-yield-drivers
+title: Agri Weather Yield Drivers
+object_type: project
+source_repo: zhittsova/agri-weather-yield-drivers
+default_branch: main
+publish_owner: zhittsova/content-ops
+public_site_repo: zhittsova/blog-astro-react
+evidence_pack: publish/evidence-pack.yaml
+claims_registry: publish/claims.json
+reports:
+  roadmap: content_artifacts/projects/agri-weather-yield-drivers/reports/roadmap.md
+  milestone_template: content_artifacts/projects/agri-weather-yield-drivers/reports/milestone-report-template.md
+  final_template: content_artifacts/projects/agri-weather-yield-drivers/reports/final-internal-report-template.md
+release_policy:
+  notebook_release: one-blog-post-per-notebook
+  project_release:
+    - project_page
+    - blog_post
+    - slide_deck
+    - social_post_linkedin
+    - social_post_x
+    - conditional_paper_or_whitepaper
+  llms_strategy: site-level-only

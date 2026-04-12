@@ -1,0 +1,13 @@
+{
+  "claims": [
+    {
+      "claim_id": "agri-evidence-pack-published",
+      "statement": "The repository exposes a typed evidence-pack handoff for publishing under content_artifacts and publish.",
+      "evidence": [
+        "content_artifacts/projects/agri-weather-yield-drivers/evidence-pack.yaml",
+        "publish/evidence-pack.yaml"
+      ],
+      "status": "supported"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+name: Dispatch Content Handoff
+
+on:
+  workflow_dispatch:
+    inputs:
+      project_id:
+        description: Project identifier
+        required: true
+        default: agri-weather-yield-drivers
+        type: string
+      source_sha:
+        description: Source SHA to hand off
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Resolve source SHA
+        id: sha
+        run: |
+          if [[ -n "${{ inputs.source_sha }}" ]]; then
+            echo "value=${{ inputs.source_sha }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "value=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Dispatch to content-ops
+        env:
+          CONTENT_OPS_PAT: ${{ secrets.CONTENT_OPS_PAT }}
+          CONTENT_OPS_REPO: ${{ vars.CONTENT_OPS_REPO }}
+          PROJECT_ID: ${{ inputs.project_id }}
+          SOURCE_SHA: ${{ steps.sha.outputs.value }}
+        run: |
+          if [[ -z "${CONTENT_OPS_PAT:-}" || -z "${CONTENT_OPS_REPO:-}" ]]; then
+            echo "CONTENT_OPS_PAT secret and CONTENT_OPS_REPO variable are required."
+            exit 1
+          fi
+
+          payload="$(cat <<EOF
+          {
+            "event_type": "project-evidence-ready",
+            "client_payload": {
+              "project_id": "${PROJECT_ID}",
+              "source_repo": "${GITHUB_REPOSITORY}",
+              "source_sha": "${SOURCE_SHA}",
+              "publish_root": "publish",
+              "evidence_pack": "publish/evidence-pack.yaml"
+            }
+          }
+          EOF
+          )"
+
+          curl --fail-with-body \
+            -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${CONTENT_OPS_PAT}" \
+            https://api.github.com/repos/${CONTENT_OPS_REPO}/dispatches \
+            -d "${payload}"
