@@ -21,14 +21,79 @@ internal_reports:
   milestone_template: content_artifacts/projects/agri-weather-yield-drivers/reports/milestone-report-template.md
   final_template: content_artifacts/projects/agri-weather-yield-drivers/reports/final-internal-report-template.md
 release_policy:
-  notebook_release: one-blog-post-per-notebook
-  project_release:
-    - project_page
-    - blog_post
-    - slide_deck
-    - social_post_linkedin
-    - social_post_x
-    - conditional_paper_or_whitepaper
+  content_scopes:
+    - scope_type: project
+      scope_id: agri-weather-yield-drivers
+      source_ref: publish/project.yaml
+    - scope_type: notebook
+      scope_id: 5-analysis-real-data
+      source_ref: notebooks/5-analysis-real-data.ipynb
+    - scope_type: package
+      scope_id: agri_yield_drivers
+      source_ref: packages/agri_yield_drivers
+    - scope_type: app
+      scope_id: agri_yields_demo
+      source_ref: apps/agri_yields_demo
+  release_matrix:
+    - scope_type: project
+      platform: site
+      piece_types:
+        - project_page
+        - blog_post
+        - infographic
+        - slide_deck
+        - conditional_paper_or_whitepaper
+    - scope_type: project
+      platform: linkedin
+      piece_types:
+        - social_pack
+    - scope_type: project
+      platform: x
+      piece_types:
+        - social_pack
+    - scope_type: notebook
+      platform: site
+      piece_types:
+        - blog_post
+        - infographic
+    - scope_type: notebook
+      platform: linkedin
+      piece_types:
+        - social_post_primary
+        - social_post_followup
+    - scope_type: notebook
+      platform: x
+      piece_types:
+        - social_post_primary
+        - social_post_followup
+    - scope_type: package
+      platform: site
+      piece_types:
+        - blog_post
+    - scope_type: package
+      platform: linkedin
+      piece_types:
+        - social_post_primary
+        - social_post_followup
+    - scope_type: package
+      platform: x
+      piece_types:
+        - social_post_primary
+        - social_post_followup
+    - scope_type: app
+      platform: site
+      piece_types:
+        - blog_post
+    - scope_type: app
+      platform: linkedin
+      piece_types:
+        - social_post_primary
+        - social_post_followup
+    - scope_type: app
+      platform: x
+      piece_types:
+        - social_post_primary
+        - social_post_followup
   llms_strategy: site-level only
 legacy_inputs:
   - docs/LINKEDIN_CONTENT.md

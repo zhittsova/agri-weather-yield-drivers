@@ -31,7 +31,15 @@ artifacts under `content_artifacts/` replace it for operational use.
 
 ## Release policy
 
-- Every released notebook should map to one blog post plus LinkedIn and X copy.
-- Every released project should map to a project page, blog post, slide deck,
-  social posts, and either a research paper or a formal whitepaper/report.
+- Release policy is scope-aware, not one-size-fits-all. The canonical source of
+  truth is the `release_matrix` in `publish/project.yaml` and the corresponding
+  `content-ops` manifest.
+- Every released notebook should map to a dedicated blog post plus an
+  infographic handoff packet, with one to two social posts per platform when
+  the release wave includes social derivatives.
+- Every released project should map to a project page, project overview blog
+  post, project infographic, slide deck, project-level social packs, and a
+  paper/whitepaper track when warranted by the evidence and review standard.
+- Packages and apps are first-class release scopes. Each can produce a dedicated
+  blog post plus one to two social posts per platform in the release matrix.
 - `llms.txt` stays site-level in the public site repo.
