@@ -134,3 +134,7 @@ publication briefs, persona application, approvals, and publish tracking.
 
 `docs/LINKEDIN_CONTENT.md` remains available as a legacy working draft, but it is
 not the source of truth for release orchestration anymore.
+
+Output paths referenced by the publish contract are generated artifact locations.
+They are not tracked in Git; `content-ops` must use attached/generated artifacts
+for the corresponding `source_sha` before validating output-backed claims.

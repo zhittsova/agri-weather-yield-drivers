@@ -18,9 +18,13 @@ publish_targets:
   - platform: site
     piece_type: blog_post
   - platform: linkedin
-    piece_type: social_post
+    piece_type: social_post_primary
+  - platform: linkedin
+    piece_type: social_post_followup
   - platform: x
-    piece_type: social_post
+    piece_type: social_post_primary
+  - platform: x
+    piece_type: social_post_followup
 handoff_requirements:
   - cite metrics from approved outputs only
   - do not generate public copy directly from notebook prose

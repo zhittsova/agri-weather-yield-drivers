@@ -26,9 +26,15 @@ jobs:
 
       - name: Resolve source SHA
         id: sha
+        env:
+          INPUT_SOURCE_SHA: ${{ inputs.source_sha }}
         run: |
-          if [[ -n "${{ inputs.source_sha }}" ]]; then
-            echo "value=${{ inputs.source_sha }}" >> "$GITHUB_OUTPUT"
+          if [[ -n "${INPUT_SOURCE_SHA}" ]]; then
+            if [[ ! "${INPUT_SOURCE_SHA}" =~ ^[0-9a-fA-F]{7,40}$ ]]; then
+              echo "source_sha must be a 7-40 character hexadecimal Git SHA."
+              exit 1
+            fi
+            echo "value=${INPUT_SOURCE_SHA}" >> "$GITHUB_OUTPUT"
           else
             echo "value=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           fi
@@ -45,18 +51,23 @@ jobs:
             exit 1
           fi
 
-          payload="$(cat <<EOF
-          {
-            "event_type": "project-evidence-ready",
-            "client_payload": {
-              "project_id": "${PROJECT_ID}",
-              "source_repo": "${GITHUB_REPOSITORY}",
-              "source_sha": "${SOURCE_SHA}",
-              "publish_root": "publish",
-              "evidence_pack": "publish/evidence-pack.yaml"
-            }
-          }
-          EOF
+          payload="$(
+            jq -n \
+              --arg project_id "${PROJECT_ID}" \
+              --arg source_repo "${GITHUB_REPOSITORY}" \
+              --arg source_sha "${SOURCE_SHA}" \
+              --arg publish_root "publish" \
+              --arg evidence_pack "publish/evidence-pack.yaml" \
+              '{
+                event_type: "project-evidence-ready",
+                client_payload: {
+                  project_id: $project_id,
+                  source_repo: $source_repo,
+                  source_sha: $source_sha,
+                  publish_root: $publish_root,
+                  evidence_pack: $evidence_pack
+                }
+              }'
           )"
 
           curl --fail-with-body \

@@ -11,6 +11,14 @@ core_outputs:
   - outputs/mart_yield_risk_by_region.csv
   - outputs/map_layers/risk_zones.geojson
   - outputs/figures/
+artifact_resolution:
+  availability: generated-untracked
+  generated_outputs_root: outputs/
+  consumer_rule: content-ops must treat output paths as canonical generated artifact locations, not as files guaranteed to exist in a clean checkout.
+  generation_steps:
+    - make sync
+    - run the notebook lineage listed in evidence_notebooks
+    - attach or publish generated artifacts before evidence validation
 evidence_notebooks:
   - notebooks/0-explore-data-sources.ipynb
   - notebooks/0_5-explore-sandiness-proxies.ipynb
@@ -94,7 +102,7 @@ release_policy:
       piece_types:
         - social_post_primary
         - social_post_followup
-  llms_strategy: site-level only
+  llms_strategy: site-level-only
 legacy_inputs:
   - docs/LINKEDIN_CONTENT.md
 notes:

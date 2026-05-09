@@ -13,3 +13,11 @@ outputs:
   - outputs/mart_yield_risk_by_region.csv
   - outputs/map_layers/risk_zones.geojson
   - outputs/figures/
+artifact_resolution:
+  availability: generated-untracked
+  generated_outputs_root: outputs/
+  consumer_rule: content-ops must require generated artifacts to be attached, published, or regenerated for the source SHA before validating output-backed claims.
+  generation_steps:
+    - make sync
+    - run the notebooks listed in this evidence pack
+    - attach or publish generated outputs for downstream validation
