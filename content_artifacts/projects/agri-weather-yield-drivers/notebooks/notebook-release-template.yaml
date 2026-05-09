@@ -1,0 +1,30 @@
+notebook_id: notebook-5-analysis-real-data
+notebook_path: notebooks/5-analysis-real-data.ipynb
+evidence_pack_ref: agri-evidence-pack-v1
+stage: evidence_pack
+claims:
+  - claim_id: replace-me
+    statement: Replace with an evidence-backed claim from the notebook.
+    support:
+      - cell or output reference
+visuals:
+  - visual_id: replace-me-chart
+    asset_path: outputs/figures/replace-me.png
+    rationale: Why this visual should survive into public publishing.
+risks:
+  - Unsupported extrapolation
+  - Missing citation
+publish_targets:
+  - platform: site
+    piece_type: blog_post
+  - platform: linkedin
+    piece_type: social_post_primary
+  - platform: linkedin
+    piece_type: social_post_followup
+  - platform: x
+    piece_type: social_post_primary
+  - platform: x
+    piece_type: social_post_followup
+handoff_requirements:
+  - cite metrics from approved outputs only
+  - do not generate public copy directly from notebook prose
